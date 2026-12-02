@@ -181,6 +181,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     dirtyLayout = true;
     schedule();
   }
+  const wideScreen = matchMedia('(min-width: 801px)');
+  const projectDetails = document.querySelectorAll('.project-details');
+  function applyProjectDetailsDefault() {
+    projectDetails.forEach(details => { details.open = wideScreen.matches; });
+    refreshLayout();
+  }
+  wideScreen.addEventListener('change', applyProjectDetailsDefault);
+  applyProjectDetailsDefault();
+
   addEventListener('resize', refreshLayout);
   document.addEventListener('toggle', refreshLayout, true);
   addEventListener('load', refreshLayout);
