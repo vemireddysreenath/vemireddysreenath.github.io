@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive resume of Sreenath Reddy Vemireddy, senior cloud data engineer.">
+<title>Sreenath Vemireddy | Data Engineering</title>
+<style>
+:root{color-scheme:dark;--ink:#f0f4f2;--muted:#a9bcb7;--mint:#7ee7bf;--line:#293d3a;--base:#0b1414}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:var(--mint);text-underline-offset:.25em}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:5px}.wrap{width:min(1120px,90%);margin:auto}
+header{border-bottom:1px solid var(--line)}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.15rem}nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}nav a,.brand{text-decoration:none}.brand{font-weight:800;color:var(--ink)}.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:center;padding-block:clamp(2rem,7vw,6rem)}.eyebrow{color:var(--mint);font:700 .875rem/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(3rem,7vw,6.2rem);letter-spacing:-.074em;line-height:.96;margin:.25em 0}h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.05em;line-height:1.08;margin:0 0 1.4rem}h3{line-height:1.2;margin:.3rem 0}.intro,.card p,.section p,footer{color:var(--muted)}.intro{max-width:46ch;font-size:1.13rem}.actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.6rem}.button{display:inline-flex;align-items:center;border:1px solid var(--line);padding:.55rem .9rem;border-radius:.45rem;text-decoration:none;background:#172625}.primary{background:var(--mint);color:#09201a;font-weight:700}.stage{margin:0;background:radial-gradient(ellipse at 50% 42%,#1a3b35,#101f20 58%,#10191a);border:1px solid var(--line);border-radius:1rem;overflow:hidden}.stage canvas{display:block;width:100%;height:clamp(240px,34vw,390px);cursor:grab;touch-action:pan-y}.stage canvas:active{cursor:grabbing}figcaption{padding:.85rem 1rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;color:var(--muted);font-size:.875rem}.controls{display:flex;gap:.35rem}.controls button{min-width:2.55rem;padding:.25rem .55rem}.stage:not(.ready) .controls,.stage:not(.ready) .hint{display:none}
+.section{padding-block:clamp(2.5rem,6vw,5rem);border-top:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.card{background:#111e1e;border:1px solid var(--line);padding:1.25rem;border-radius:.75rem}.card p{margin:.65rem 0 0}.card time,.tags span{color:var(--mint);font:600 .86rem/1.5 ui-monospace,monospace}.tags{display:flex;gap:.6rem;flex-wrap:wrap}.tags span{border:1px solid var(--line);padding:.45rem .7rem;border-radius:.35rem}.contact a{margin-right:1rem}footer{border-top:1px solid var(--line)}
+@media(max-width:740px){.hero,.cards{grid-template-columns:1fr}header .wrap{align-items:flex-start;flex-direction:column}.stage canvas{height:280px}}
+@media print{:root{color-scheme:light;--ink:#111;--muted:#333;--line:#bbb;--mint:#146049;--base:white}header,footer,.stage,.actions{display:none}.hero,.cards{display:block}.hero,.section{padding-block:1rem}.card{background:white;margin-bottom:.6rem;break-inside:avoid}h1{font-size:38pt}h2{font-size:24pt}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../">Sreenath Vemireddy</a><nav aria-label="Resume sections"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="name">
+<div><p class="eyebrow">Senior Cloud Data Engineer</p><h1 id="name">Sreenath<br>Vemireddy</h1><p class="intro">I build cloud data pipelines for migrations, analytics, and regulatory reporting using Azure, Databricks, and Apache Spark.</p><div class="actions"><a class="button primary" href="#projects">Explore projects</a><a class="button" href="../SREENATH_RESUME.docx" download>Download resume</a></div></div>
+<figure class="stage" id="stage"><canvas id="scene" aria-hidden="true"></canvas><figcaption><span>3D data pipeline<span class="hint"> · Drag to rotate</span></span><div class="controls" role="group" aria-label="3D model controls"><button class="button" id="left" aria-label="Rotate left">−</button><button class="button" id="right" aria-label="Rotate right">+</button><button class="button" id="reset">Reset</button></div></figcaption></figure>
+</section>
+<section class="section" id="projects"><h2>Selected project experience</h2><div class="cards">
+<article class="card"><time>Jan 2024 – Jan 2025</time><h3>Insurance data migration</h3><p>Built metadata-driven Azure Data Factory pipelines and PySpark transformations to migrate Guidewire data into Azure and Delta Lake. Tuned Spark jobs for datasets of about 20 TB.</p></article>
+<article class="card"><time>Jun 2022 – Jan 2024</time><h3>MAS 637 reporting</h3><p>Developed PySpark pipelines for regulatory reporting and integrated data quality checks and lineage tracking with Collibra.</p></article>
+<article class="card"><time>Jun 2022 – Jan 2024</time><h3>SAS migration to Spark</h3><p>Migrated over 100 SAS scripts and ETL workflows to PySpark and Spark SQL, cutting end-to-end report processing time by 50%.</p></article>
+</div></section>
+<section class="section" id="skills"><h2>Technical skills</h2><div class="tags"><span>Azure Data Factory</span><span>Azure Data Lake</span><span>Databricks</span><span>Delta Lake</span><span>PySpark</span><span>Spark SQL</span><span>AWS S3</span><span>Airflow</span><span>Collibra</span><span>Power BI</span></div></section>
+<section class="section" id="education"><h2>Education</h2><h3>Jawaharlal Nehru Technological University, Hyderabad</h3><p>2011–2015</p></section>
+<section class="section contact" id="contact"><h2>Contact</h2><a href="https://www.linkedin.com/in/sreenath-09bb91183">LinkedIn</a><a href="https://github.com/vemireddysreenath">GitHub</a></section>
+</main><footer><div class="wrap"><span>Sreenath Reddy Vemireddy</span><a href="../">Full portfolio</a></div></footer>
+<script>
+(() => {
+  const canvas = document.querySelector('#scene');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  document.querySelector('#stage').classList.add('ready');
+  const initialYaw = -.62;
+  let yaw = initialYaw;
+  let pitch = -.42;
+  let drag = null;
+
+  const layers = [
+    { x: -1.62, y: .55, z: 0, label: 'Ingest' },
+    { x: 0, y: 0, z: 0, label: 'Transform' },
+    { x: 1.62, y: -.55, z: 0, label: 'Serve' }
+  ];
+
+  function draw() {
+    const { width, height } = canvas.getBoundingClientRect();
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    const unit = Math.min(width * .19, height * .26);
+
+    function project(x, y, z) {
+      const horizontal = x * Math.cos(yaw) + z * Math.sin(yaw);
+      const depth = z * Math.cos(yaw) - x * Math.sin(yaw);
+      const vertical = y * Math.cos(pitch) - depth * Math.sin(pitch);
+      const rotatedDepth = depth * Math.cos(pitch) + y * Math.sin(pitch);
+      const perspective = 6 / (6 - rotatedDepth);
+      return [width / 2 + horizontal * unit * perspective,
+        height * .47 - vertical * unit * perspective, rotatedDepth];
+    }
+
+    function path(points) {
+      context.beginPath();
+      points.forEach(([x, y], index) => {
+        if (index === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      });
+    }
+
+    context.strokeStyle = '#376057';
+    context.lineWidth = 1;
+    for (let line = -3; line <= 3; line++) {
+      path([project(line * .65, -1.45, -1.95), project(line * .65, -1.45, 1.95)]);
+      context.stroke();
+      path([project(-1.95, -1.45, line * .65), project(1.95, -1.45, line * .65)]);
+      context.stroke();
+    }
+
+    const faces = [];
+    const labels = [];
+    const sides = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]];
+    const colors = ['#1c4e43','#246454','#397c68','#73d9b1','#27594e','#33816b'];
+    layers.forEach(({x, y, z, label}) => {
+      const corners = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]
+        .map(([dx,dy,dz]) => project(x + dx * .56, y + dy * .23, z + dz * .56));
+      sides.forEach((side, index) => {
+        const points = side.map(vertex => corners[vertex]);
+        faces.push({ points, color: colors[index], depth: points.reduce((sum, point) => sum + point[2], 0) / 4 });
+      });
+      labels.push({ label, point: project(x, y + .53, z) });
+    });
+    context.strokeStyle = '#83ebca';
+    context.lineWidth = 2;
+    path(layers.map(({x,y,z}) => project(x,y,z)));
+    context.stroke();
+    context.lineWidth = 1;
+    faces.sort((a,b) => a.depth - b.depth).forEach(({points,color}) => {
+      path(points);
+      context.closePath();
+      context.fillStyle = color;
+      context.fill();
+      context.strokeStyle = '#a1ebd0';
+      context.stroke();
+    });
+    context.font = '600 13px system-ui';
+    context.textAlign = 'center';
+    context.lineWidth = 4;
+    context.strokeStyle = '#102020';
+    context.fillStyle = '#eaffe9';
+    labels.forEach(({label, point:[x,y]}) => {
+      context.strokeText(label, x, y);
+      context.fillText(label, x, y);
+    });
+  }
+
+  canvas.addEventListener('pointerdown', event => {
+    if (drag || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    yaw += (event.clientX - drag.x) * .012;
+    pitch = Math.max(-1.2, Math.min(1.2, pitch + (event.clientY - drag.y) * .01));
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    draw();
+  });
+  canvas.addEventListener('lostpointercapture', event => {
+    if (drag?.id === event.pointerId) drag = null;
+  });
+  document.querySelector('#left').addEventListener('click', () => { yaw -= .3; draw(); });
+  document.querySelector('#right').addEventListener('click', () => { yaw += .3; draw(); });
+  document.querySelector('#reset').addEventListener('click', () => { yaw = initialYaw; pitch = -.42; draw(); });
+  new ResizeObserver(draw).observe(canvas);
+  draw();
+})();
+</script>
+</body>
+</html>
