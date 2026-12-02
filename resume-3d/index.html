@@ -3,143 +3,938 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Interactive resume of Sreenath Reddy Vemireddy, senior cloud data engineer.">
-<title>Sreenath Vemireddy | Data Engineering</title>
+<meta name="description" content="Explore the work of Sreenath Reddy Vemireddy, cloud data engineer, in an interactive 3D career portfolio.">
+<meta name="theme-color" content="#090b10">
+<title>Sreenath Vemireddy — Data Engineering</title>
 <style>
-:root{color-scheme:dark;--ink:#f0f4f2;--muted:#a9bcb7;--mint:#7ee7bf;--line:#293d3a;--base:#0b1414}
-*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:var(--mint);text-underline-offset:.25em}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:5px}.wrap{width:min(1120px,90%);margin:auto}
-header{border-bottom:1px solid var(--line)}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.15rem}nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}nav a,.brand{text-decoration:none}.brand{font-weight:800;color:var(--ink)}.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:center;padding-block:clamp(2rem,7vw,6rem)}.eyebrow{color:var(--mint);font:700 .875rem/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(3rem,7vw,6.2rem);letter-spacing:-.074em;line-height:.96;margin:.25em 0}h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.05em;line-height:1.08;margin:0 0 1.4rem}h3{line-height:1.2;margin:.3rem 0}.intro,.card p,.section p,footer{color:var(--muted)}.intro{max-width:46ch;font-size:1.13rem}.actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.6rem}.button{display:inline-flex;align-items:center;border:1px solid var(--line);padding:.55rem .9rem;border-radius:.45rem;text-decoration:none;background:#172625}.primary{background:var(--mint);color:#09201a;font-weight:700}.stage{margin:0;background:radial-gradient(ellipse at 50% 42%,#1a3b35,#101f20 58%,#10191a);border:1px solid var(--line);border-radius:1rem;overflow:hidden}.stage canvas{display:block;width:100%;height:clamp(240px,34vw,390px);cursor:grab;touch-action:pan-y}.stage canvas:active{cursor:grabbing}figcaption{padding:.85rem 1rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;color:var(--muted);font-size:.875rem}.controls{display:flex;gap:.35rem}.controls button{min-width:2.55rem;padding:.25rem .55rem}.stage:not(.ready) .controls,.stage:not(.ready) .hint{display:none}
-.section{padding-block:clamp(2.5rem,6vw,5rem);border-top:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.card{background:#111e1e;border:1px solid var(--line);padding:1.25rem;border-radius:.75rem}.card p{margin:.65rem 0 0}.card time,.tags span{color:var(--mint);font:600 .86rem/1.5 ui-monospace,monospace}.tags{display:flex;gap:.6rem;flex-wrap:wrap}.tags span{border:1px solid var(--line);padding:.45rem .7rem;border-radius:.35rem}.contact a{margin-right:1rem}footer{border-top:1px solid var(--line)}
-@media(max-width:740px){.hero,.cards{grid-template-columns:1fr}header .wrap{align-items:flex-start;flex-direction:column}.stage canvas{height:280px}}
-@media print{:root{color-scheme:light;--ink:#111;--muted:#333;--line:#bbb;--mint:#146049;--base:white}header,footer,.stage,.actions{display:none}.hero,.cards{display:block}.hero,.section{padding-block:1rem}.card{background:white;margin-bottom:.6rem;break-inside:avoid}h1{font-size:38pt}h2{font-size:24pt}}
+:root{color-scheme:dark;--white:#f5f6fa;--muted:#bec7d7;--dark:#090b10;--accent:#a3c8ff;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{background:var(--dark);scroll-behavior:smooth}body{margin:0;color:var(--white);font:1rem/1.55 var(--font)}a{color:inherit;text-underline-offset:.23em}button,select{font:inherit;color:inherit}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #b9dcff;outline-offset:5px}
+.skip{position:fixed;top:1rem;left:1rem;transform:translateY(-170%);z-index:10;background:#fff;color:#10151e;padding:.5rem 1rem}.skip:focus{transform:none}
+.top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,4.5vw,5rem);background:linear-gradient(#090c15ed,#090c15a6 65%,transparent)}.wordmark{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-size:.92rem;font-weight:650;white-space:nowrap}.monogram{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid #ffffff4f;letter-spacing:-.09em;padding-right:.09em}.toolbar{display:flex;align-items:center;gap:.65rem}.toolbar a,.toolbar button,.toolbar select{min-height:42px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid #ffffff30;border-radius:2rem;padding:.32rem .9rem;background:#111725e8;font-size:.84rem;white-space:nowrap}.toolbar button,.toolbar select{cursor:pointer}.toolbar select{max-width:12.5rem}.toolbar button[hidden]{display:none}.progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:#b6d5ff;z-index:6}
+.stage{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 44%,var(--fallback,#1b355a),#090c15 75%);z-index:0}.stage canvas{display:block;width:100%;height:100%;opacity:0}.stage.active canvas{opacity:1}.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#090d15f2 0%,#090d15dc 13%,#090d1590 35%,#090d1500 68%),linear-gradient(0deg,#070a11cd 0%,transparent 26%,transparent 82%,#080b126b 100%)}.stage-label{position:absolute;right:clamp(1rem,4.5vw,5rem);bottom:2.1rem;z-index:1;color:#cdd9ec;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:650;text-shadow:0 1px 8px #000}.stage:not(.active) .stage-label{display:none}
+main{position:relative;z-index:2}.chapter{min-height:125svh;display:flex;align-items:flex-start;position:relative;padding-inline:clamp(1.15rem,6vw,6.8rem);scroll-margin-top:0}.chapter-inner{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(43rem,100%);padding:6rem 0 4rem}.chapter:first-child{min-height:135svh}.chapter:last-of-type{min-height:100svh}
+.kicker{display:flex;align-items:center;gap:.6rem;margin:0 0 1rem;color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.17em;font-weight:700}.kicker::before{content:"";width:1.65rem;height:1px;background:currentColor}h1,h2{font-weight:660;letter-spacing:-.063em;line-height:.93;margin:0;text-wrap:balance}h1{font-size:clamp(4rem,7.55vw,9.3rem)}h2{font-size:clamp(3.3rem,6.35vw,7.2rem)}.subhead{font-size:clamp(1.15rem,2.25vw,1.62rem);font-weight:620;letter-spacing:-.025em;line-height:1.22;margin:1.25rem 0 .5rem}.lede{color:var(--muted);font-size:clamp(1rem,1.3vw,1.12rem);max-width:40ch;margin:.55rem 0 1.25rem}.tags{display:flex;flex-wrap:wrap;gap:.4rem .48rem;padding:0;margin:0;list-style:none}.tags li{border:1px solid #b7c9ef50;background:#101726c2;border-radius:2rem;padding:.2rem .65rem;font-size:.79rem;color:#e2eaf6}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}.cta{display:inline-flex;padding:.65rem 1.18rem;text-decoration:none;border:1px solid #ffffff4c;border-radius:2rem;background:#101726cc;font-size:.94rem;font-weight:650}.cta.primary{color:#0e1623;background:#eff5ff;border-color:#eff5ff}.cta:hover,.toolbar :is(a,button):hover{border-color:#d1e4ff}
+#contact .chapter-inner{width:min(34rem,100%)}#contact h2{font-size:clamp(3.2rem,6vw,6.3rem)}.education{margin:1.4rem 0;color:var(--muted);max-width:38ch}.education strong{color:var(--white)}.footer-link{margin-top:1.25rem;color:#c0cddd;font-size:.85rem}
+@media(max-width:800px){.stage::after{background:linear-gradient(0deg,#080b13 1%,#080b13ee 19%,#080b13d9 34%,#080b1340 56%,transparent 75%,#080b1380 100%)}.stage-label{display:none}.top{gap:.45rem}.wordmark .name{display:none}.toolbar{gap:.4rem}.toolbar a,.toolbar button,.toolbar select{padding-inline:.68rem}.toolbar select{max-width:9.5rem}.chapter{min-height:120svh}.chapter:first-child{min-height:122svh}.chapter-inner{justify-content:flex-end;padding:4.5rem 0 clamp(2rem,6vh,3.5rem);width:min(36rem,100%)}h1{font-size:clamp(3.1rem,11vw,5.45rem)}h2{font-size:clamp(2.85rem,10vw,5rem)}.kicker{margin-bottom:.65rem;letter-spacing:.12em;font-size:.7rem}.subhead{margin-top:.8rem}.lede{margin-bottom:.82rem}.tags{gap:.3rem}.tags li{font-size:.72rem}.desktop-resume{display:none!important}}
+@media(min-width:801px){#career h2,#country h2{max-width:11ch}}
+@media(max-height:560px) and (min-width:801px){h1,h2{font-size:3.4rem}.chapter-inner{padding-block:4.5rem 1.5rem}}
+@media(max-height:500px) and (max-width:800px){.chapter-inner{position:relative;justify-content:flex-start}.chapter{min-height:105svh}.stage::after{background:#080b13b0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{:root{color-scheme:light}html,body{background:white;color:black}.stage,.top,.progress,.skip,.actions,.footer-link{display:none}.chapter,.chapter:first-child,.chapter:last-of-type{display:block;min-height:0;padding:0}.chapter-inner{display:block;position:static;min-height:0;padding:.8rem 0;break-inside:avoid}.tags li,.lede,.kicker,.education,.education strong{color:#222;background:white}.tags li{border-color:#bbb}h1,h2,#contact h2{font-size:2rem}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="../">Sreenath Vemireddy</a><nav aria-label="Resume sections"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
-<main class="wrap">
-<section class="hero" aria-labelledby="name">
-<div><p class="eyebrow">Senior Cloud Data Engineer</p><h1 id="name">Sreenath<br>Vemireddy</h1><p class="intro">I build cloud data pipelines for migrations, analytics, and regulatory reporting using Azure, Databricks, and Apache Spark.</p><div class="actions"><a class="button primary" href="#projects">Explore projects</a><a class="button" href="../SREENATH_RESUME.docx" download>Download resume</a></div></div>
-<figure class="stage" id="stage"><canvas id="scene" aria-hidden="true"></canvas><figcaption><span>3D data pipeline<span class="hint"> · Drag to rotate</span></span><div class="controls" role="group" aria-label="3D model controls"><button class="button" id="left" aria-label="Rotate left">−</button><button class="button" id="right" aria-label="Rotate right">+</button><button class="button" id="reset">Reset</button></div></figcaption></figure>
+<a class="skip" href="#career">Skip to career</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+<a class="wordmark" href="#intro" aria-label="Sreenath Vemireddy, introduction"><span class="monogram" aria-hidden="true">SV</span><span class="name">Sreenath Vemireddy</span></a>
+<nav class="toolbar" aria-label="Portfolio navigation">
+<select id="jump" aria-label="Jump to a chapter">
+<option value="intro">Overview</option><option value="career">American Airlines</option><option value="country">Country Financial</option><option value="dbs">DBS Bank</option><option value="icici">ICICI Bank</option><option value="paypal">PayPal</option><option value="abbvie">AbbVie</option><option value="apple">Apple</option><option value="nokia">Nokia</option><option value="contact">Contact</option>
+</select>
+<button id="motion" type="button" hidden>Pause motion</button>
+<a class="desktop-resume" href="../SREENATH_RESUME.docx" download>Resume</a>
+</nav>
+</header>
+<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><div class="stage-label"></div></div>
+<main>
+<section class="chapter" id="intro" aria-labelledby="intro-title">
+<div class="chapter-inner"><p class="kicker">Senior Cloud Data Engineer</p><h1 id="intro-title">Sreenath<br>Vemireddy</h1><p class="lede">I build data platforms for aviation, insurance, banking, healthcare, and maps. Explore the projects that shaped my career.</p><div class="actions"><a class="cta primary" href="#career">Explore my work</a><a class="cta" href="../SREENATH_RESUME.docx" download>Download resume</a></div></div>
 </section>
-<section class="section" id="projects"><h2>Selected project experience</h2><div class="cards">
-<article class="card"><time>Jan 2024 – Jan 2025</time><h3>Insurance data migration</h3><p>Built metadata-driven Azure Data Factory pipelines and PySpark transformations to migrate Guidewire data into Azure and Delta Lake. Tuned Spark jobs for datasets of about 20 TB.</p></article>
-<article class="card"><time>Jun 2022 – Jan 2024</time><h3>MAS 637 reporting</h3><p>Developed PySpark pipelines for regulatory reporting and integrated data quality checks and lineage tracking with Collibra.</p></article>
-<article class="card"><time>Jun 2022 – Jan 2024</time><h3>SAS migration to Spark</h3><p>Migrated over 100 SAS scripts and ETL workflows to PySpark and Spark SQL, cutting end-to-end report processing time by 50%.</p></article>
-</div></section>
-<section class="section" id="skills"><h2>Technical skills</h2><div class="tags"><span>Azure Data Factory</span><span>Azure Data Lake</span><span>Databricks</span><span>Delta Lake</span><span>PySpark</span><span>Spark SQL</span><span>AWS S3</span><span>Airflow</span><span>Collibra</span><span>Power BI</span></div></section>
-<section class="section" id="education"><h2>Education</h2><h3>Jawaharlal Nehru Technological University, Hyderabad</h3><p>2011–2015</p></section>
-<section class="section contact" id="contact"><h2>Contact</h2><a href="https://www.linkedin.com/in/sreenath-09bb91183">LinkedIn</a><a href="https://github.com/vemireddysreenath">GitHub</a></section>
-</main><footer><div class="wrap"><span>Sreenath Reddy Vemireddy</span><a href="../">Full portfolio</a></div></footer>
+<section class="chapter" id="career" aria-labelledby="career-title">
+<div class="chapter-inner"><p class="kicker">Client engagement · 2025–Present</p><h2 id="career-title">American Airlines</h2><p class="subhead">Ticket lookup and refund eligibility</p><p class="lede">Built FastAPI services for ticket lookup and refund eligibility. The services pull from Redis, Teradata, and Databricks to assemble a single ticket view.</p><ul class="tags"><li>FastAPI</li><li>Databricks SQL</li><li>Redis</li><li>Azure Kubernetes Service</li></ul></div>
+</section>
+<section class="chapter" id="country" aria-labelledby="country-title">
+<div class="chapter-inner"><p class="kicker">Client engagement · 2024–2025</p><h2 id="country-title">Country Financial</h2><p class="subhead">A new home for insurance data</p><p class="lede">Led a metadata-driven migration from Guidewire to Azure and Delta Lake, keeping a versioned history of customer and policy records.</p><ul class="tags"><li>Azure Data Factory</li><li>PySpark</li><li>Delta Lake</li><li>SCD Type 2</li></ul></div>
+</section>
+<section class="chapter" id="dbs" aria-labelledby="dbs-title">
+<div class="chapter-inner"><p class="kicker">Client engagement · 2022–2024</p><h2 id="dbs-title">DBS Bank</h2><p class="subhead">Data for regulatory reporting</p><p class="lede">Built MAS 637 and Pillar 3 reporting pipelines in Singapore. Migrated more than 100 legacy SAS scripts and ETL workflows to Spark.</p><ul class="tags"><li>PySpark</li><li>Presto</li><li>Airflow</li><li>Collibra</li></ul></div>
+</section>
+<section class="chapter" id="icici" aria-labelledby="icici-title">
+<div class="chapter-inner"><p class="kicker">Client engagement · 2021–2022</p><h2 id="icici-title">ICICI Bank</h2><p class="subhead">CRM migration to Azure</p><p class="lede">Led the migration of CRM data from sources including Oracle and Vertica to Azure SQL, with automated ingestion and scheduling.</p><ul class="tags"><li>Azure Data Factory</li><li>Azure SQL</li><li>Logic Apps</li></ul></div>
+</section>
+<section class="chapter" id="paypal" aria-labelledby="paypal-title">
+<div class="chapter-inner"><p class="kicker">Client engagement · 2020–2022</p><h2 id="paypal-title">PayPal</h2><p class="subhead">From SAP HANA to Hadoop</p><p class="lede">Moved reporting workloads to Hadoop and built batch pipelines to validate, transform, and load data for analytics.</p><ul class="tags"><li>Apache Spark</li><li>Hive</li><li>HDFS</li><li>Impala</li></ul></div>
+</section>
+<section class="chapter" id="abbvie" aria-labelledby="abbvie-title">
+<div class="chapter-inner"><p class="kicker">Client engagement · 2019–2020</p><h2 id="abbvie-title">AbbVie</h2><p class="subhead">Integrated healthcare analytics</p><p class="lede">Brought application clickstream data into Hadoop and built Spark jobs so healthcare teams could analyze patient activity across applications.</p><ul class="tags"><li>Apache Spark</li><li>Scala</li><li>Hadoop</li><li>AutoSys</li></ul></div>
+</section>
+<section class="chapter" id="apple" aria-labelledby="apple-title">
+<div class="chapter-inner"><p class="kicker">Client engagement · 2017–2019</p><h2 id="apple-title">Apple</h2><p class="subhead">Making maps from raw geospatial data</p><p class="lede">Developed Hadoop pipelines to ingest and process USGS and TIGER datasets for Apple’s mapping systems.</p><ul class="tags"><li>Geospatial ETL</li><li>Hadoop</li><li>Hive</li><li>Python</li></ul></div>
+</section>
+<section class="chapter" id="nokia" aria-labelledby="nokia-title">
+<div class="chapter-inner"><p class="kicker">Client engagement · 2015–2017</p><h2 id="nokia-title">Nokia</h2><p class="subhead">Data for mapping and navigation</p><p class="lede">Helped integrate geospatial datasets into Hadoop and automate ingestion to improve data quality and consistency.</p><ul class="tags"><li>HDFS</li><li>Apache Spark</li><li>Python</li></ul></div>
+</section>
+<section class="chapter" id="contact" aria-labelledby="contact-title">
+<div class="chapter-inner"><p class="kicker">Sreenath Reddy Vemireddy</p><h2 id="contact-title">Get in touch.</h2><p class="education"><strong>Bachelor’s degree in engineering</strong><br>Jawaharlal Nehru Technological University, Hyderabad · 2015</p><div class="actions"><a class="cta primary" href="https://www.linkedin.com/in/sreenath-09bb91183">LinkedIn</a><a class="cta" href="https://github.com/vemireddysreenath">GitHub</a><a class="cta" href="../SREENATH_RESUME.docx" download>Resume</a></div><a class="footer-link" href="../">Full portfolio</a></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" crossorigin="anonymous" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O"></script>
 <script>
 (() => {
-  const canvas = document.querySelector('#scene');
-  const context = canvas.getContext('2d');
-  if (!context) return;
-  document.querySelector('#stage').classList.add('ready');
-  const initialYaw = -.62;
-  let yaw = initialYaw;
-  let pitch = -.42;
-  let drag = null;
-
-  const layers = [
-    { x: -1.62, y: .55, z: 0, label: 'Ingest' },
-    { x: 0, y: 0, z: 0, label: 'Transform' },
-    { x: 1.62, y: -.55, z: 0, label: 'Serve' }
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const jump = document.querySelector('#jump');
+  const motion = document.querySelector('#motion');
+  const stage = document.querySelector('.stage');
+  const stageLabel = document.querySelector('.stage-label');
+  const progress = document.querySelector('.progress');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes = [
+    ['Data platform · processor', '#253b6a', '#090c19', '#317dfc', 0],
+    ['Aviation · at cruise altitude', '#455e91', '#0c182b', '#ffa975', 1],
+    ['Insurance · cloud migration', '#1b5144', '#081b23', '#52eda6', 0],
+    ['Banking · Singapore at night', '#362c58', '#101227', '#fc7f89', 0],
+    ['Banking · CRM data', '#4c2a31', '#1a101b', '#ffac64', 0],
+    ['Payments · distributed processing', '#163c70', '#0a1426', '#55aaff', 0],
+    ['Healthcare · connected analytics', '#3f385f', '#11152a', '#cf9cff', 0],
+    ['Geospatial · terrain and routing', '#21464d', '#0a1c22', '#7cffc3', 0],
+    ['Navigation · connected locations', '#203c64', '#091223', '#65b5ff', 0],
+    ['Data platform · processor', '#253b6a', '#090c19', '#317dfc', 0]
   ];
+  let paused = preference.matches;
+  let frame = 0;
+  let render = null;
+  let dirtyLayout = true;
+  let offsets = [];
+  let pageHeight = 1;
+  let last = 0;
+  let clock = 0;
 
-  function draw() {
-    const { width, height } = canvas.getBoundingClientRect();
-    const scale = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    const unit = Math.min(width * .19, height * .26);
-
-    function project(x, y, z) {
-      const horizontal = x * Math.cos(yaw) + z * Math.sin(yaw);
-      const depth = z * Math.cos(yaw) - x * Math.sin(yaw);
-      const vertical = y * Math.cos(pitch) - depth * Math.sin(pitch);
-      const rotatedDepth = depth * Math.cos(pitch) + y * Math.sin(pitch);
-      const perspective = 6 / (6 - rotatedDepth);
-      return [width / 2 + horizontal * unit * perspective,
-        height * .47 - vertical * unit * perspective, rotatedDepth];
-    }
-
-    function path(points) {
-      context.beginPath();
-      points.forEach(([x, y], index) => {
-        if (index === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
-      });
-    }
-
-    context.strokeStyle = '#376057';
-    context.lineWidth = 1;
-    for (let line = -3; line <= 3; line++) {
-      path([project(line * .65, -1.45, -1.95), project(line * .65, -1.45, 1.95)]);
-      context.stroke();
-      path([project(-1.95, -1.45, line * .65), project(1.95, -1.45, line * .65)]);
-      context.stroke();
-    }
-
-    const faces = [];
-    const labels = [];
-    const sides = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]];
-    const colors = ['#1c4e43','#246454','#397c68','#73d9b1','#27594e','#33816b'];
-    layers.forEach(({x, y, z, label}) => {
-      const corners = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]
-        .map(([dx,dy,dz]) => project(x + dx * .56, y + dy * .23, z + dz * .56));
-      sides.forEach((side, index) => {
-        const points = side.map(vertex => corners[vertex]);
-        faces.push({ points, color: colors[index], depth: points.reduce((sum, point) => sum + point[2], 0) / 4 });
-      });
-      labels.push({ label, point: project(x, y + .53, z) });
-    });
-    context.strokeStyle = '#83ebca';
-    context.lineWidth = 2;
-    path(layers.map(({x,y,z}) => project(x,y,z)));
-    context.stroke();
-    context.lineWidth = 1;
-    faces.sort((a,b) => a.depth - b.depth).forEach(({points,color}) => {
-      path(points);
-      context.closePath();
-      context.fillStyle = color;
-      context.fill();
-      context.strokeStyle = '#a1ebd0';
-      context.stroke();
-    });
-    context.font = '600 13px system-ui';
-    context.textAlign = 'center';
-    context.lineWidth = 4;
-    context.strokeStyle = '#102020';
-    context.fillStyle = '#eaffe9';
-    labels.forEach(({label, point:[x,y]}) => {
-      context.strokeText(label, x, y);
-      context.fillText(label, x, y);
-    });
+  function schedule() {
+    if (!frame && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
-  canvas.addEventListener('pointerdown', event => {
-    if (drag || event.button !== 0) return;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    canvas.setPointerCapture(event.pointerId);
+  function tick(now) {
+    frame = 0;
+    const height = innerHeight;
+    if (dirtyLayout) {
+      offsets = chapters.map(chapter => chapter.getBoundingClientRect().top + scrollY);
+      pageHeight = Math.max(1, document.documentElement.scrollHeight - height);
+      dirtyLayout = false;
+    }
+    const position = scrollY;
+    const next = offsets.findIndex((top, i) => i > 0 && position < top - height * .31);
+    const index = next < 0 ? offsets.length - 1 : next - 1;
+    const blend = next < 0 ? 0 : smooth((position - offsets[next] + height * .69) / (height * .38));
+    const active = blend > .5 ? next : index;
+    function chapterProgress(chapter) {
+      const start = chapter === 0 ? 0 : offsets[chapter] - height * .52;
+      const end = offsets[chapter + 1] === undefined ? pageHeight : offsets[chapter + 1] - height * .52;
+      return clamp((position - start) / Math.max(1, end - start));
+    }
+    const travel = chapterProgress(index);
+    const arrival = blend > 0 ? chapterProgress(next) : 0;
+    if (jump.value !== chapters[active].id && document.activeElement !== jump) {
+      jump.value = chapters[active].id;
+    }
+    progress.style.transform = 'scaleX(' + clamp(position / pageHeight) + ')';
+    stage.style.setProperty('--fallback', scenes[active][1]);
+    stageLabel.textContent = scenes[active][0];
+    if (!paused && last) clock += Math.min((now - last) / 1000, .05);
+    last = now;
+    if (render) render(index, next, blend, travel, arrival, active, clock);
+    if (render && !paused) schedule();
+  }
+
+  const clamp = value => Math.max(0, Math.min(1, value));
+  function smooth(value) {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  }
+
+  jump.addEventListener('change', () => {
+    const target = document.getElementById(jump.value);
+    history.replaceState(null, '', '#' + target.id);
+    target.scrollIntoView({ behavior: paused ? 'instant' : 'smooth' });
   });
-  canvas.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
-    yaw += (event.clientX - drag.x) * .012;
-    pitch = Math.max(-1.2, Math.min(1.2, pitch + (event.clientY - drag.y) * .01));
-    drag.x = event.clientX;
-    drag.y = event.clientY;
-    draw();
-  });
-  canvas.addEventListener('lostpointercapture', event => {
-    if (drag?.id === event.pointerId) drag = null;
-  });
-  document.querySelector('#left').addEventListener('click', () => { yaw -= .3; draw(); });
-  document.querySelector('#right').addEventListener('click', () => { yaw += .3; draw(); });
-  document.querySelector('#reset').addEventListener('click', () => { yaw = initialYaw; pitch = -.42; draw(); });
-  new ResizeObserver(draw).observe(canvas);
-  draw();
+  addEventListener('scroll', schedule, { passive: true });
+  function refreshLayout() {
+    dirtyLayout = true;
+    schedule();
+  }
+  addEventListener('resize', refreshLayout);
+  addEventListener('load', refreshLayout);
+  document.addEventListener('visibilitychange', () => { last = 0; schedule(); });
+  function setPause(value) {
+    paused = value;
+    motion.textContent = paused ? 'Resume motion' : 'Pause motion';
+    document.documentElement.style.scrollBehavior = paused ? 'auto' : '';
+    schedule();
+  }
+  motion.addEventListener('click', () => setPause(!paused));
+  preference.addEventListener('change', event => setPause(event.matches));
+  setPause(paused);
+  schedule();
+  if (!window.THREE) return;
+
+  try {
+    render = createExperience(window.THREE, document.querySelector('#scene'));
+    stage.classList.add('active');
+    motion.hidden = false;
+    schedule();
+  } catch (error) {
+    console.warn('3D scene unavailable', error);
+  }
+
+  function createExperience(T, canvas) {
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.autoClear = false;
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(37, 1, .1, 160);
+
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      render = null;
+      stage.classList.remove('active');
+      motion.hidden = true;
+    });
+
+    const white = new T.Color('#d5e6ff');
+    const key = new T.DirectionalLight(white, 3.25);
+    const rim = new T.DirectionalLight('#a1c8ff', 2.1);
+    const fill = new T.HemisphereLight('#d0e3ff', '#1b2940', 1.7);
+    key.position.set(-4, 7, 5);
+    rim.position.set(5, 3, -7);
+    scene.add(key, rim, fill);
+
+    // Large luminous panels give the metal surfaces broad studio reflections.
+    const studio = new T.Scene();
+    studio.background = new T.Color('#27354f');
+    for (const [x, y, z, w, h, color, intensity] of [
+      [-5, 3, 4, 5, 4, '#d7e7ff', 2.5], [1, 7, 0, 7, 5, '#ffffff', 4],
+      [5, 1, -3, 3, 7, '#5a9eff', 3], [-2, -5, 2, 8, 8, '#596981', 1.1]
+    ]) {
+      const panel = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({
+        color: new T.Color(color).multiplyScalar(intensity)
+      }));
+      panel.position.set(x, y, z);
+      panel.lookAt(0, 0, 0);
+      studio.add(panel);
+    }
+    const pmrem = new T.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(studio, .07, .1, 32).texture;
+    studio.traverse(object => {
+      object.geometry?.dispose();
+      object.material?.dispose();
+    });
+    pmrem.dispose();
+
+    const backdrop = new T.Scene();
+    const backdropCamera = new T.Camera();
+    const uniforms = {
+      hue: { value: new T.Color() }, dark: { value: new T.Color() },
+      light: { value: new T.Color() }, clouds: { value: 0 },
+      drift: { value: 0 }, mobile: { value: 0 }, aspect: { value: 1 }
+    };
+    backdrop.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
+      uniforms, depthTest: false, depthWrite: false,
+      vertexShader: 'varying vec2 uvw; void main(){ uvw=uv; gl_Position=vec4(position.xy,0.,1.); }',
+      fragmentShader: `
+        varying vec2 uvw;
+        uniform vec3 hue, dark, light;
+        uniform float clouds, drift, mobile, aspect;
+        float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+        float noise(vec2 p){
+          vec2 i=floor(p), f=fract(p);
+          vec2 u=f*f*(3.-2.*f);
+          return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),
+            mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);
+        }
+        float fbm(vec2 p){
+          float v=0., a=.52;
+          for(int i=0;i<5;i++){v+=a*noise(p);p=mat2(1.7,-1.1,1.1,1.7)*p; a*=.51;}
+          return v;
+        }
+        void main(){
+          vec2 uv=uvw;
+          vec2 spot=vec2(mix(.72,.5,mobile),mix(.53,.68,mobile));
+          vec2 x=(uv-spot)*vec2(aspect,1.);
+          float glow=exp(-dot(x,x)*3.4);
+          vec3 color=mix(dark,hue,glow*.77);
+          float halo=exp(-dot(x+vec2(-.12,.04),x+vec2(-.12,.04))*11.);
+          color+=light*halo*.09;
+          vec2 grid=uv*vec2(210.*aspect,210.);
+          float star=step(.995,hash(floor(grid))) * (1.-smoothstep(.015,.16,length(fract(grid)-.5)));
+          color+=vec3(star)*.19;
+          if(clouds>.001){
+          float horizon=mix(.43,.61,mobile);
+          float depth=max(.045,abs(uv.y-horizon)+.09);
+          vec2 p=vec2((uv.x-.57)*aspect/depth,1.3/depth)*.7+vec2(drift*.033,drift*.024);
+          float field=fbm(p);
+          float edge=fbm(p+vec2(.04,.08));
+          float mask=smoothstep(.41,.69,field) * (1.-smoothstep(horizon-.10,horizon+.035,uv.y));
+          vec3 vapor=mix(hue*.69,light*.7+vec3(.09,.11,.18),smoothstep(-.10,.11,field-edge+.03));
+          vec2 sun=(uv-vec2(mix(.85,.71,mobile),horizon+.095))*vec2(aspect,1.);
+          float distanceToSun=length(sun);
+          vec3 sky=mix(color, hue*.8+light*.18, exp(-abs(uv.y-horizon)*8.)*.74);
+          sky+=light*(.45*exp(-distanceToSun*9.)+2.4*(1.-smoothstep(.012,.016,distanceToSun)));
+          sky=mix(sky,vapor,mask*.9);
+          color=mix(color,sky,clouds);
+          }
+          color+=(noise(uv*975.)-.5)*.007;
+          gl_FragColor=vec4(color,1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }
+      `
+    })));
+
+    const rng = seed => () => {
+      seed = (1664525 * seed + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const full = Math.PI * 2;
+    const sphere = new T.SphereGeometry(1, 24, 16);
+    const cube = new T.BoxGeometry(1, 1, 1);
+    const vector = (...a) => new T.Vector3(...a);
+    const metal = (color, roughness = .28, metalness = .72) => new T.MeshStandardMaterial({
+      color, roughness, metalness
+    });
+    const luminous = (color, power = .9) => new T.MeshBasicMaterial({
+      color: new T.Color(color).multiplyScalar(power)
+    });
+    const point = (radius, material, parent, x = 0, y = 0, z = 0) =>
+      model(sphere, material, parent, x, y, z, radius, radius, radius);
+    function model(geometry, material, parent, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) {
+      const item = new T.Mesh(geometry, material);
+      item.position.set(x, y, z);
+      item.scale.set(sx, sy, sz);
+      parent.add(item);
+      return item;
+    }
+    const box = (parent, material, x, y, z, sx, sy, sz) =>
+      model(cube, material, parent, x, y, z, sx, sy, sz);
+    function torus(parent, material, radius, thickness, x = 0, y = 0, z = 0) {
+      return model(new T.TorusGeometry(radius, thickness, 9, 100), material, parent, x, y, z);
+    }
+    function disc(parent, material, radius, height, x = 0, y = 0, z = 0, count = 64) {
+      return model(new T.CylinderGeometry(radius, radius, height, count), material, parent, x, y, z);
+    }
+    function tube(parent, material, path, radius, resolution = 80) {
+      return model(new T.TubeGeometry(path, resolution, radius, 8, false), material, parent);
+    }
+    function group(parent) {
+      const node = new T.Group();
+      parent.add(node);
+      return node;
+    }
+    const line = (parent, material, points, radius = .02, resolution = 50) =>
+      tube(parent, material, new T.CatmullRomCurve3(points), radius, resolution);
+    function roundedRect(width, height, radius) {
+      const left = -width / 2, right = width / 2, bottom = -height / 2, top = height / 2;
+      const shape = new T.Shape();
+      shape.moveTo(left + radius, bottom);
+      shape.lineTo(right - radius, bottom);
+      shape.quadraticCurveTo(right, bottom, right, bottom + radius);
+      shape.lineTo(right, top - radius);
+      shape.quadraticCurveTo(right, top, right - radius, top);
+      shape.lineTo(left + radius, top);
+      shape.quadraticCurveTo(left, top, left, top - radius);
+      shape.lineTo(left, bottom + radius);
+      shape.quadraticCurveTo(left, bottom, left + radius, bottom);
+      return shape;
+    }
+    function extrusion(shape, depth, bevel = .02) {
+      const geometry = new T.ExtrudeGeometry(shape, {
+        depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 16
+      });
+      geometry.translate(0, 0, -depth / 2);
+      return geometry;
+    }
+    function plate(parent, material, width, height, depth, x, y, z, radius = .12) {
+      return model(extrusion(roundedRect(width, height, radius), depth), material, parent, x, y, z);
+    }
+    function fog(parent, material, count, spread, seed) {
+      const random = rng(seed);
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < positions.length; i++) positions[i] = (random() - .5) * spread;
+      const geometry = new T.BufferGeometry();
+      geometry.setAttribute('position', new T.BufferAttribute(positions, 3));
+      const particles = new T.Points(geometry, new T.PointsMaterial({
+        color: material, size: .028, opacity: .6, transparent: true, depthWrite: false
+      }));
+      parent.add(particles);
+      return particles;
+    }
+    function paths(parent, curves, color) {
+      const weak = luminous(color, .33);
+      const hot = luminous(color, 2.9);
+      const packets = [];
+      curves.forEach((curve, index) => {
+        tube(parent, weak, curve, .014);
+        for (let j = 0; j < 3; j++) packets.push({
+          mesh: point(j === 0 ? .07 : .038, hot, parent), curve, phase: (index * .19 + j / 3) % 1
+        });
+      });
+      return t => packets.forEach(({mesh, curve, phase}) => curve.getPointAt((phase + t * .19) % 1, mesh.position));
+    }
+    const world = builders => builders.map(build => {
+      const root = group(scene);
+      const animate = build(root);
+      root.visible = false;
+      return { root, animate };
+    });
+    function processor(root) {
+      const node = group(root);
+      const graphite = metal('#303f58', .24, .83);
+      const chrome = metal('#9fb7d8', .2, .87);
+      const blue = luminous('#60b0ff', 2.2);
+      const circuit = luminous('#528df5', .44);
+
+      plate(node, graphite, 4.3, 4.3, .36, 0, 0, -.22, .32);
+      plate(node, chrome, 3.75, 3.75, .12, 0, 0, .03, .26);
+      plate(node, metal('#16253f', .23, .6), 3.61, 3.61, .12, 0, 0, .12, .24);
+      plate(node, chrome, 2.14, 2.14, .13, 0, 0, .23, .17);
+      plate(node, metal('#243a62', .2, .63), 1.96, 1.96, .16, 0, 0, .34, .14);
+      for (let i = 0; i < 12; i++) {
+        const s = -.88 + i * .16;
+        box(node, i % 4 ? circuit : blue, s, 0, .447, .018, 1.64, .009);
+        box(node, circuit, 0, s, .449, 1.64, .013, .009);
+        const p = -1.72 + i * .31;
+        for (const sign of [-1, 1]) {
+          box(node, chrome, p, 2.16 * sign, -.19, .105, .3, .19);
+          box(node, chrome, 2.16 * sign, p, -.19, .3, .105, .19);
+        }
+      }
+      const center = plate(node, blue, .43, .43, .025, 0, 0, .478, .06);
+      const tracks = [];
+      for (let side = 0; side < 4; side++) {
+        const angle = side * full / 4;
+        for (let lane = 0; lane < 4; lane++) {
+          const a = -.71 + lane * .45;
+          tracks.push(new T.CatmullRomCurve3([
+            vector(a, 1.02, .26), vector(a, 1.36, .18),
+            vector(a * 1.7, 1.67, .18), vector(a * 1.7, 2.02, .18)
+          ].map(v => v.applyAxisAngle(vector(0, 0, 1), angle)), false, 'centripetal'));
+        }
+      }
+      const run = paths(node, tracks, '#6dbfff');
+      const orbit = group(root);
+      torus(orbit, circuit, 3.02, .012);
+      torus(orbit, circuit, 3.14, .009);
+      const stars = fog(root, '#92c5ff', 350, 15, 15);
+      return (t, p) => {
+        node.rotation.set(-.23 - p * .19, -.33 + p * .78 + Math.sin(t * .65) * .065, -.28 + p * .46);
+        node.position.y = Math.sin(t * 1.2) * .09;
+        orbit.rotation.set(.46, .37, t * .07);
+        center.scale.z = 1 + Math.sin(t * 2) * .26;
+        stars.rotation.y = t * .026;
+        run(t);
+      };
+    }
+
+    function aircraft(root) {
+      const jet = group(root);
+      const aluminum = metal('#dce6f3', .24, .61);
+      const wingMetal = metal('#a9b7cb', .2, .72);
+      const darkGlass = metal('#0c1829', .13, .57);
+      const darkMetal = metal('#2d3d53', .3, .73);
+      const red = metal('#be223b', .29, .35);
+      const blue = metal('#3159a0', .29, .43);
+      const whiteStripe = metal('#e6ebf5', .29, .43);
+      const engineCore = metal('#697e96', .31, .76);
+      const profile = [
+        [-3.5,.025],[-3.31,.12],[-3.06,.24],[-2.73,.37],[-2.41,.46],[-1.92,.51],
+        [-1.22,.53],[1.89,.53],[2.44,.51],[2.77,.44],[3.02,.32],[3.23,.18],[3.38,.075],[3.43,.012]
+      ];
+      function lathe(arr, mat, x = 0, y = 0, z = 0) {
+        const item = model(new T.LatheGeometry(arr.map(([axial, radius]) => new T.Vector2(radius, axial)), 54),
+          mat, jet, x, y, z);
+        item.rotation.z = -Math.PI / 2;
+        return item;
+      }
+      lathe(profile, aluminum);
+      function swept(points, mat, y, vertical = false) {
+        const shape = new T.Shape(points.map(([x, z]) => new T.Vector2(x, z)));
+        const geometry = extrusion(shape, .045, .017);
+        const item = model(geometry, mat, jet, 0, y, 0);
+        if (!vertical) item.rotation.x = Math.PI / 2;
+        return item;
+      }
+      function airfoil(side) {
+        const sections = [[.31,-.91,.98,-.19,.092],[1.27,-.12,1.37,-.14,.065],
+          [2.2,.66,1.74,-.09,.041],[3.19,1.39,2.08,-.012,.026],[3.33,1.54,1.94,.11,.017]];
+        const points = [];
+        const indices = [];
+        const samples = 32;
+        sections.forEach(([z, leading, trailing, height, thickness], row) => {
+          for (let i = 0; i < samples; i++) {
+            const angle = i * full / samples;
+            const u = (1 - Math.cos(angle)) / 2;
+            points.push(leading + u * (trailing - leading),
+              height + Math.sin(angle) * thickness * (1.3 - u) + Math.sin(u * Math.PI) * .039, z * side);
+            if (row === 0) continue;
+            const a = row * samples + i, b = row * samples + (i + 1) % samples;
+            const c = a - samples, d = b - samples;
+            indices.push(...(side === 1 ? [a,b,c,b,d,c] : [a,c,b,b,c,d]));
+          }
+        });
+        const geometry = new T.BufferGeometry();
+        geometry.setAttribute('position', new T.Float32BufferAttribute(points, 3));
+        geometry.setIndex(indices);
+        geometry.computeVertexNormals();
+        model(geometry, wingMetal, jet);
+      }
+      const lettering = document.createElement('canvas');
+      lettering.width = 640;
+      lettering.height = 80;
+      const label = lettering.getContext('2d');
+      label.font = '500 58px system-ui';
+      label.fillStyle = '#374b67';
+      label.textBaseline = 'middle';
+      label.fillText('American', 12, 43);
+      const decal = new T.CanvasTexture(lettering);
+      decal.colorSpace = T.SRGBColorSpace;
+      decal.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      const livery = new T.MeshBasicMaterial({ map: decal, transparent: true, depthWrite: false });
+      for (const side of [-1, 1]) {
+        airfoil(side);
+        swept([[1.91,.25],[2.98,.31],[3.37,1.15],[3.04,1.32],[2.8,1.25]].map(([x,z]) => [x,z*side]), wingMetal, .16);
+        const tip = box(jet, side === 1 ? luminous('#ff3648', 3.9) : luminous('#42ffb1', 3.6),
+          1.66, .09, side * 3.29, .11, .032, .046);
+        tip.rotation.y = -.38 * side;
+        const z = side * 1.42;
+        model(sphere, wingMetal, jet, .07, -.33, z, .43, .25, .13);
+        lathe([[-.62,.26],[-.56,.337],[-.4,.355],[.17,.325],[.47,.234],[.6,.18]], aluminum, -.12, -.51, z);
+        const lip = torus(jet, wingMetal, .293, .035, -.708, -.51, z);
+        lip.rotation.y = Math.PI / 2;
+        lathe([[-.61,.266],[-.43,.242],[-.41,.025]], darkMetal, -.12, -.51, z);
+        const hub = model(sphere, engineCore, jet, -.63, -.51, z, .15, .092, .092);
+        hub.rotation.z = .1;
+        for (let blade = 0; blade < 14; blade++) {
+          const a = blade * full / 14;
+          const fan = box(jet, engineCore, -.662, -.51 + Math.cos(a) * .156, z + Math.sin(a) * .156, .025, .165, .024);
+          fan.rotation.x = a + .55;
+        }
+        for (let i = 0; i < 32; i++) {
+          const x = -2.22 + i * .137;
+          const window = model(sphere, darkGlass, jet, x, .142, side * .502, .035, .048, .019);
+          window.rotation.x = side * -.26;
+        }
+        const brand = model(new T.PlaneGeometry(2.55, .32), livery, jet, -.44, -.08, side * .537);
+        brand.rotation.y = side === 1 ? 0 : Math.PI;
+        for (const x of [-2.08, 1.97]) {
+          const door = plate(jet, darkMetal, .118, .253, .012, x, .055, side * .514, .031);
+          plate(door, aluminum, .096, .226, .008, 0, 0, side * .009, .024);
+        }
+        for (const [x, y, wz, sx] of [
+          [-2.77,.236,.239,.135],[-2.58,.265,.324,.107],[-2.41,.274,.366,.071]
+        ]) {
+          const windscreen = model(sphere, darkGlass, jet, x, y, side * wz, sx, .047, .019);
+          windscreen.rotation.set(side * -.48, side * -.42, .13);
+        }
+      }
+      swept([[1.72,.33],[2.67,.31],[3.19,.42],[3.08,1.77],[2.87,1.85],[2.7,1.75]], blue, 0, true);
+      swept([[2.33,.89],[3.16,.85],[3.13,1.03],[2.46,1.14]], red, 0, true).scale.z = 1.16;
+      swept([[2.61,1.37],[3.12,1.25],[3.1,1.42],[2.74,1.56]], whiteStripe, 0, true).scale.z = 1.16;
+
+      const trails = group(root);
+      const mist = new T.LineBasicMaterial({ color: '#deebff', opacity: .25, transparent: true });
+      for (const sign of [-1, 1]) {
+        const points = [];
+        for (let n = 0; n < 18; n++) points.push(vector(3 + n * .39, -.5 - n * .024, sign * (1.36 + n * .024)));
+        trails.add(new T.Line(new T.BufferGeometry().setFromPoints(points), mist));
+      }
+      const beacon = point(.047, luminous('#ff365e', 2.4), jet, .7, .54, 0);
+      return (t, p) => {
+        jet.rotation.set(.07 + p * .28, -.68 + p * 1.23, -.12 + p * .31);
+        jet.position.set(.27 - p * .62, .08 + p * .23 + Math.sin(t * .95) * .09, 0);
+        trails.position.copy(jet.position);
+        trails.rotation.copy(jet.rotation);
+        beacon.visible = t % 1.3 < .29;
+      };
+    }
+
+    function migration(root) {
+      const storage = group(root);
+      const disks = [];
+      const surface = metal('#4b786a', .24, .84);
+      const edge = metal('#b2f6d7', .24, .77);
+      const mint = luminous('#5ce7a7', 1.9);
+      for (let i = 0; i < 5; i++) {
+        const layer = group(storage);
+        disc(layer, surface, 1.55 - i * .1, .14);
+        disc(layer, edge, 1.5 - i * .1, .038, 0, .087);
+        const ring = torus(layer, mint, 1.57 - i * .1, .012);
+        ring.rotation.x = Math.PI / 2;
+        disc(layer, metal('#233c37', .4, .49), .6, .053, 0, .13);
+        disks.push(layer);
+      }
+      const routes = [];
+      for (let i = 0; i < 10; i++) {
+        const a = i * full / 10;
+        const r = 3.3 + (i % 2) * .45;
+        const x = Math.cos(a) * r, z = Math.sin(a) * r;
+        const record = plate(root, i % 2 ? surface : edge, .37, .48, .075, x, -.9 + (i % 3) * .52, z, .045);
+        record.rotation.y = -a + Math.PI / 2;
+        routes.push(new T.CatmullRomCurve3([record.position.clone(), vector(x * .7, .32, z * .7),
+          vector(x * .46, .82, z * .46), vector(x * .23, -.81 + (i % 5) * .44, z * .23)]));
+      }
+      const run = paths(root, routes, '#80ffd1');
+      fog(root, '#75d1b0', 230, 11, 124);
+      return (t, p) => {
+        storage.rotation.y = t * .25 + p * 1.5;
+        disks.forEach((layer, i) => {
+          layer.position.y = (i - 2) * (.34 + p * .35) + Math.sin(t * 1.7 + i * .78) * .09;
+        });
+        run(t);
+      };
+    }
+
+    function singapore(root) {
+      const city = group(root);
+      const random = rng(5057);
+      const stone = metal('#526078', .45, .67);
+      const harbor = new T.ShaderMaterial({
+        uniforms: { time: {value: 0} },
+        vertexShader: 'varying vec3 local; void main(){local=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader: `
+          uniform float time;
+          varying vec3 local;
+          void main(){
+            float ripple=sin(local.z*43.+sin(local.x*2.4+time)*1.6+time*2.);
+            float ridges=pow(.5+.5*ripple,7.);
+            float trail=pow(.5+.5*sin(local.x*10.5+local.z*2.+ripple*.24),7.);
+            float edge=1.-smoothstep(1.5,4.8,length(local.xz));
+            vec3 water=mix(vec3(.013,.021,.037),vec3(.06,.11,.18),edge*.7);
+            water+=vec3(.41,.17,.21)*ridges*trail*edge*.42;
+            water+=vec3(.09,.16,.25)*ridges*.12;
+            gl_FragColor=vec4(water,1.);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `
+      });
+      const glass = metal('#314668', .3, .73);
+      const roof = metal('#a1afc6', .25, .81);
+      const pink = luminous('#ff879f', 1.7);
+      const waters = disc(city, harbor, 4.8, .065, 0, -.99);
+      waters.scale.z = .72;
+      const dims = [];
+      function tower(x, z, w, height, length, fac) {
+        box(city, fac, x, height / 2 - .96, z, w, height, length);
+        box(city, roof, x, height - .95, z, w * 1.12, .045, length * 1.07);
+        for (let row = .13; row < height - .09; row += .15) {
+          for (let column = -w * .34; column <= w * .35; column += .12) {
+            if (random() > .28) dims.push([x + column, row - .96, z + length / 2 + .002, random()]);
+            if (random() > .45) dims.push([x + column, row - .96, z - length / 2 - .002, random()]);
+          }
+        }
+      }
+      for (let i = 0; i < 29; i++) {
+        const x = (random() - .5) * 8.35;
+        const z = -3.1 + random() * 1.9;
+        tower(x, z, .25 + random() * .29, .36 + Math.pow(random(), 1.5) * 2.55, .26 + random() * .23, glass);
+      }
+      for (let i = -1; i <= 1; i++) {
+        tower(i * 1.22, .38, .55, 2.48 - Math.abs(i) * .028, .69, stone);
+        const curvedLeg = model(new T.BoxGeometry(.21, 1.55, .24), glass, city, i * 1.22, -.17, .83);
+        curvedLeg.rotation.x = -.32;
+      }
+      const deck = model(sphere, roof, city, -.04, 1.57, .38, 2.52, .19, .49);
+      deck.rotation.z = .025;
+      box(city, pink, .13, 1.614, .785, 3.05, .025, .025);
+      const windowMesh = new T.InstancedMesh(cube, luminous('#ffd198', 1.3), dims.length);
+      const matrix = new T.Matrix4();
+      const tints = ['#ffdc9b','#b6e1ff','#91acff','#fff3dc'].map(color => new T.Color(color));
+      dims.forEach(([x,y,z,r], i) => {
+        windowMesh.setMatrixAt(i, matrix.makeScale(.058, .034, .013).setPosition(x,y,z));
+        windowMesh.setColorAt(i, tints[Math.floor(r * tints.length)]);
+      });
+      windowMesh.instanceMatrix.needsUpdate = true;
+      city.add(windowMesh);
+      for (let i = 0; i < 22; i++) {
+        const x = (random() - .5) * 7, z = .92 + random() * 2;
+        box(city, luminous(i % 2 ? '#7f9dfd' : '#dc7e9e', .24), x, -.955, z, .035, .009, .1 + random() * .7);
+      }
+      const arc = new T.CatmullRomCurve3([vector(-3.6,.1,-2.1), vector(-2,1.4,-1.5), vector(.5,2.65,-1.15), vector(2.5,1.45,-.1), vector(3.68,.65,.6)]);
+      const run = paths(city, [arc], '#ff91a3');
+      return (t, p) => {
+        city.rotation.y = -.57 + p * 1.03 + Math.sin(t * .48) * .065;
+        harbor.uniforms.time.value = t;
+        run(t);
+      };
+    }
+    function vault(root) {
+      const door = group(root);
+      const shell = metal('#8c5541', .27, .78);
+      const steel = metal('#b2a6ad', .21, .82);
+      const interior = metal('#211e2e', .36, .72);
+      const amber = luminous('#ffc678', 1.8);
+      const size = 1.98;
+      for (const [radius, depth, z, surface] of [[2.45,.28,-.36,shell],[2.21,.15,-.17,steel],[2.02,.22,-.06,interior],[1.62,.13,.11,shell],[.37,.27,.3,steel]]) {
+        disc(door, surface, radius, depth, 0, 0, z).rotation.x = Math.PI / 2;
+      }
+      torus(door, amber, 1.8, .022, 0, 0, .09);
+      torus(door, steel, size, .033, 0, 0, .08);
+      const wheel = group(door);
+      wheel.position.z = .38;
+      torus(wheel, steel, 1.02, .062);
+      for (let i = 0; i < 24; i++) {
+        const a = i * full / 24, c = Math.cos(a), s = Math.sin(a);
+        const bolt = disc(door, steel, .058, .091, c * 2.29, s * 2.29, -.139, 6);
+        bolt.rotation.x = Math.PI / 2;
+        if (i % 4 === 0) {
+          const handle = box(wheel, steel, c * .57, s * .57, 0, 1.04, .067, .07);
+          handle.rotation.z = a;
+        }
+      }
+      const orbits = group(root);
+      for (let i = 0; i < 3; i++) torus(orbits, luminous('#fda164', .35), 2.8 + i * .23, .012, 0, 0, -.41 - i * .14);
+      fog(root, '#e5a888', 170, 10, 17);
+      return (t, p) => {
+        door.rotation.set(.18 - p * .22, -.63 + p * .84, -.08);
+        wheel.rotation.z = t * .28 + p * 2.7;
+        orbits.rotation.set(.35, -.33, t * .17);
+      };
+    }
+
+    function payments(root) {
+      const network = group(root);
+      const token = group(network);
+      const cobalt = metal('#3076cb', .34, .67);
+      const silver = metal('#a5cffb', .21, .85);
+      const glow = luminous('#5dbdff', 2.15);
+      disc(token, cobalt, 1.36, .27).rotation.x = Math.PI / 2;
+      disc(token, silver, 1.29, .07, 0, 0, .15).rotation.x = Math.PI / 2;
+      disc(token, cobalt, 1.17, .05, 0, 0, .2).rotation.x = Math.PI / 2;
+      torus(token, glow, 1.23, .017, 0, 0, .195);
+      for (const direction of [-1, 1]) {
+        const y = direction * .29;
+        const mark = plate(token, silver, .95, .14, .034, 0, y, .24, .06);
+        mark.rotation.z = direction * -.19;
+        for (const side of [-1, 1]) {
+          const tip = plate(token, silver, .35, .12, .035, direction * .38,
+            y + (side * .11 - direction * .065), .243, .055);
+          tip.rotation.z = direction * side * -.74;
+        }
+      }
+      const run = paths(network, Array.from({length: 4}, (_, i) => {
+        const tilt = i * .73 - 1;
+        return new T.CatmullRomCurve3(Array.from({length: 30}, (_, j) => {
+          const a = j * full / 30;
+          return vector(Math.cos(a) * (2.05 + i * .22), Math.sin(a) * (2.05 + i * .22), 0)
+            .applyAxisAngle(vector(1, 0, 0), tilt)
+            .applyAxisAngle(vector(0, 1, 0), i * .64);
+        }), true);
+      }), '#68bfff');
+      fog(root, '#80b4ff', 280, 12, 871);
+      return (t, p) => {
+        token.rotation.set(.26 + p * .16, -.53 + p * 1.41 + Math.sin(t * .7) * .2, p * .3);
+        network.rotation.z = -.2 + p * .9 + t * .09;
+        run(t);
+      };
+    }
+
+    function biology(root) {
+      const helix = group(root);
+      const teal = metal('#5ce0eb', .25, .43);
+      const violet = metal('#ab82f4', .29, .48);
+      const links = metal('#8487d6', .3, .69);
+      const bulb = luminous('#d6b0ff', 1.8);
+      function strand(sign, progress) {
+        const angle = progress * full * 1.58;
+        return vector(Math.cos(angle) * sign * 1.03, (progress - .5) * 5.45,
+          Math.sin(angle) * sign * 1.03);
+      }
+      for (const sign of [-1, 1]) {
+        const material = sign === 1 ? teal : violet;
+        line(helix, material, Array.from({ length: 36 }, (_, i) => strand(sign, i / 35)), .043, 120);
+        for (let i = 0; i <= 24; i++) {
+          point(i % 4 === 0 ? .116 : .078, i % 4 === 0 ? bulb : material, helix).position.copy(strand(sign, i / 24));
+        }
+      }
+      const beam = new T.CylinderGeometry(.049, .049, 1, 12);
+      for (let i = 0; i <= 24; i++) {
+        const a = strand(1, i / 24), b = strand(-1, i / 24);
+        const midpoint = a.clone().lerp(b, .5);
+        const rod = model(beam, links, helix, midpoint.x, midpoint.y, midpoint.z, 1, a.distanceTo(b), 1);
+        rod.quaternion.setFromUnitVectors(vector(0, 1, 0), a.sub(b).normalize());
+      }
+      const specks = fog(root, '#ba95ec', 420, 12, 117);
+      return (t, p) => {
+        helix.rotation.set(.26 + p * .31, t * .55 + p * 2.1, -.46 + p * .23);
+        helix.position.y = Math.sin(t * .75) * .13;
+        specks.rotation.y = t * .045;
+      };
+    }
+
+    function surveying(root) {
+      const map = group(root);
+      const base = metal('#395e5c', .3, .72);
+      const route = luminous('#9cffce', 2.35);
+      const routeFade = luminous('#84cbb9', .57);
+      function terrain(x, z) {
+        const hill = (a, b, radius) => Math.exp(-((x-a) ** 2 + (z-b) ** 2) / radius);
+        return .055 + hill(-1,-.46,2.4) * 1.07 + hill(1.5,-.9,1.2) * .64
+          + (Math.sin(x * 4 + z) * Math.cos(z * 5 - x * 1.3)) * .087
+          + hill(-.4,1.3,2.3) * .23;
+      }
+      const landscape = new T.PlaneGeometry(6.9, 4.55, 80, 55);
+      landscape.rotateX(-Math.PI / 2);
+      const vertices = landscape.getAttribute('position');
+      const colors = [];
+      const low = new T.Color('#214448'), mid = new T.Color('#527d67'), high = new T.Color('#adaba0');
+      for (let i = 0; i < vertices.count; i++) {
+        const x = vertices.getX(i), z = vertices.getZ(i), y = terrain(x, z);
+        vertices.setY(i, y);
+        const color = low.clone().lerp(mid, smooth(y * 1.15)).lerp(high, smooth((y - .68) * 1.6));
+        colors.push(color.r, color.g, color.b);
+      }
+      landscape.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+      landscape.computeVertexNormals();
+      model(landscape, new T.MeshStandardMaterial({vertexColors: true, roughness: .77, metalness: .18}), map);
+      box(map, base, 0, -.25, 0, 6.93, .49, 4.58);
+      box(map, luminous('#81eac6', .49), 0, -.32, 2.3, 6.91, .017, .017);
+      const road = (x, z) => vector(x, terrain(x, z) + .058, z);
+      const trail = new T.CatmullRomCurve3(Array.from({length: 42}, (_, i) => {
+        const x = -3.25 + i * .157;
+        return road(x, Math.sin(x * 1.38) * .58 + Math.sin(x * 2.75) * .24);
+      }));
+      tube(map, route, trail, .03, 100);
+      for (let i = 0; i < 6; i++) {
+        const z = -1.95 + i * .69;
+        line(map, routeFade, Array.from({length: 38}, (_, n) => {
+          const x = -3.18 + n * .169;
+          return road(x, z + Math.sin(x * 1.2 + i) * .22);
+        }), .009, 90);
+      }
+      const target = trail.getPointAt(.67);
+      const pin = group(map);
+      pin.position.copy(target);
+      const casing = metal('#6bffc6', .24, .58);
+      point(.16, casing, pin, 0, .48, 0);
+      model(new T.ConeGeometry(.134, .42, 28), casing, pin, 0, .27, 0).rotation.z = Math.PI;
+      point(.074, route, pin, 0, .49, .133);
+      const pulse = torus(map, route, .24, .013, target.x, target.y + .048, target.z);
+      pulse.rotation.x = Math.PI / 2;
+      const car = point(.096, route, map);
+      return (t, p) => {
+        map.rotation.set(.18 + p * .12, -.55 + p * .91, -.13 + p * .06);
+        map.position.y = -.26;
+        pin.position.y = target.y + Math.sin(t * 2) * .064;
+        pulse.scale.setScalar(1 + (t * .87 % 1));
+        trail.getPointAt((t * .16 + p * .42) % 1, car.position);
+      };
+    }
+
+    function globe(root) {
+      const planet = group(root);
+      const shell = new T.ShaderMaterial({
+        uniforms: { sea: {value: new T.Color('#17416c')}, land: {value: new T.Color('#559dd6')} },
+        vertexShader: 'varying vec3 nrm, direction; void main(){nrm=normalize(normalMatrix*normal); direction=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader: `
+          varying vec3 nrm,direction;
+          uniform vec3 sea,land;
+          float field(vec3 p){
+            return sin(p.x*3.8+cos(p.y*5.))*sin(p.z*4.3+p.y*2.1)
+              +.42*sin(p.x*8.6+p.z*4.1)*cos(p.y*9.5-p.z*4.)
+              +.16*sin(p.y*20.+p.x*10.)*sin(p.z*19.);
+          }
+          void main(){
+            vec3 p=normalize(direction),n=normalize(nrm);
+            float f=field(p);
+            float a=atan(p.z,p.x), b=asin(p.y);
+            float grid=1.-min(smoothstep(.018,.064,abs(sin(a*12.))),smoothstep(.012,.064,abs(sin(b*12.))));
+            float coast=1.-smoothstep(.015,.072,abs(f-.24));
+            vec3 surface=mix(sea,land,smoothstep(.22,.34,f)*.73)+land*(grid*.205+coast*.34);
+            surface*=.47+.88*max(.0,dot(n,normalize(vec3(-.4,.7,1.))));
+            surface+=vec3(.08,.29,.59)*pow(1.-abs(n.z),2.8)*1.35;
+            gl_FragColor=vec4(surface,1.);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `
+      });
+      model(new T.SphereGeometry(2.08, 82, 56), shell, planet);
+      const cities = [[.19, .65],[.56,1.62],[-.28,1.05],[.49,2.58],[-.2,-.63],[.42,-1.45],[.06,3.4],[.72,.13]]
+        .map(([lat, lng]) => vector(Math.cos(lat) * Math.cos(lng),Math.sin(lat),Math.cos(lat) * Math.sin(lng)));
+      cities.forEach(p => point(.075, luminous('#a8e8ff', 2.6), planet).position.copy(p).multiplyScalar(2.1));
+      const routeList = cities.slice(1).map((end, i) => {
+        const start = cities[i % 2];
+        return new T.CatmullRomCurve3(Array.from({length: 25}, (_, j) => {
+          const s = j / 24;
+          return start.clone().lerp(end, s).normalize().multiplyScalar(2.105 + Math.sin(s * Math.PI) * (.51 + i * .032));
+        }));
+      });
+      const run = paths(planet, routeList, '#7acaff');
+      const outer = torus(root, luminous('#487abe', .39), 2.86, .011);
+      fog(root, '#8ca8d9', 460, 18, 33);
+      return (t, p) => {
+        planet.rotation.set(.24, t * .24 + p * 1.14 - .7, -.24);
+        outer.rotation.set(1.12, -.4 + p * .32, t * .11);
+        run(t);
+      };
+    }
+
+    const stages = world([processor, aircraft, migration, singapore, vault, payments, biology, surveying, globe, processor]);
+    const palettes = scenes.map(([, a, b, c, sky]) => ({
+      hue: new T.Color(a), dark: new T.Color(b), light: new T.Color(c), sky
+    }));
+    const distance = [10.5, 14.5, 12.9, 16, 10.9, 11.3, 11.3, 13.15, 11, 12.7];
+    let viewWidth = 0;
+    let viewHeight = 0;
+    let visible = [];
+    return (index, next, blend, travel, arrival, active, t) => {
+      if (paused) {
+        index = active;
+        next = -1;
+        blend = 0;
+        travel = .25;
+      }
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      if (!width || !height) return;
+      const mobile = width <= 800;
+      if (width !== viewWidth || height !== viewHeight) {
+        viewWidth = width;
+        viewHeight = height;
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.35 : 1.5, Math.sqrt(1750000 / (width * height))));
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.setViewOffset(width, height, mobile ? 0 : -width * .22, mobile ? height * .164 : 0, width, height);
+        uniforms.mobile.value = mobile ? 1 : 0;
+        uniforms.aspect.value = width / height;
+      }
+      const incoming = blend > 0 && next > -1;
+      const a = palettes[index], b = incoming ? palettes[next] : a;
+      const lerp = T.MathUtils.lerp;
+      uniforms.hue.value.copy(a.hue).lerp(b.hue, blend);
+      uniforms.dark.value.copy(a.dark).lerp(b.dark, blend);
+      uniforms.light.value.copy(a.light).lerp(b.light, blend);
+      uniforms.clouds.value = lerp(a.sky, b.sky, blend);
+      uniforms.drift.value = t + travel * 9;
+      rim.color.copy(uniforms.light.value).lerp(white, .49);
+      const aspectFactor = mobile ? Math.max(.97, .89 / camera.aspect) : Math.max(1, 1.43 / camera.aspect);
+      const cameraY = (id, p) => id === 7 ? lerp(1.5, 4.1, p) : lerp(1.25, .65, p);
+      const cameraZ = (id, p) => distance[id] + (id === 1 ? lerp(1.3, -1.25, smooth(p)) : -p * .94);
+      const track = lerp(travel, arrival, blend);
+      const lift = lerp(cameraY(index, travel), incoming ? cameraY(next, arrival) : 0, blend);
+      const dolly = lerp(cameraZ(index, travel), incoming ? cameraZ(next, arrival) : 0, blend);
+      camera.position.set(lerp(.45, -.57, track), lift * (mobile ? .78 : 1), dolly * aspectFactor);
+      camera.lookAt(0, 0, 0);
+      visible.forEach(root => { root.visible = false; });
+      const outgoing = stages[index];
+      outgoing.root.visible = !incoming || blend < .93;
+      outgoing.root.position.set(blend * -2.85, blend * -.85, blend * -8);
+      outgoing.root.scale.setScalar(1 - blend * .43);
+      outgoing.animate(t, travel);
+      visible = [outgoing.root];
+      if (incoming && blend > .07) {
+        const arriving = stages[next];
+        const approach = 1 - blend;
+        arriving.root.visible = true;
+        arriving.root.position.set(approach * 3.65, approach * .68, approach * -8.2);
+        arriving.root.scale.setScalar(1 - approach * .5);
+        arriving.animate(t, arrival);
+        visible.push(arriving.root);
+      }
+      renderer.clear();
+      renderer.render(backdrop, backdropCamera);
+      renderer.render(scene, camera);
+    };
+  }
 })();
 </script>
 </body>
